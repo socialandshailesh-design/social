@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Social and Shailesh | Content Engineering Masterclass for UPSC Industry</title>
+    <!-- Tailwind CSS for high-fidelity SaaS aesthetics -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js for PESTLE+S Framework radar representation -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- html2pdf.js for instant white-paper syllabus creation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap');
+
+        :root {
+            --brand-primary: #0f172a;
+            --brand-accent: #0d9488; /* Premium Teal */
+            --brand-bg: #ffffff;
+            --brand-surface: #f8fafc;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--brand-bg);
+            color: var(--brand-primary);
+            overflow-x: hidden;
+        }
+
+        .serif-text { font-family: 'Playfair Display', serif; }
+
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(15, 23, 42, 0.05);
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 550px;
+            margin: auto;
+            height: 380px;
+        }
+
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            border: 1px solid rgba(15, 23, 42, 0.06);
+        }
+
+        .card-hover:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 22px 40px -10px rgba(13, 148, 136, 0.12);
+            border-color: var(--brand-accent);
+        }
+
+        .playbook-gradient {
+            background: linear-gradient(135deg, #131e32 0%, #070c16 100%);
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, #0f172a 30%, #0d9488 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-fade { animation: fadeIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 10px; }
+    </style>
+</head>
+<body class="selection:bg-teal-100 selection:text-teal-900">
+
+<nav class="glass-nav fixed top-0 w-full z-50">
+    <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 bg-slate-900 rounded-xl flex items-center justify-center shadow-lg shadow-slate-900/10">
+                <span class="text-teal-400 font-black text-sm tracking-tighter">SS</span>
+            </div>
+            <span class="font-extrabold tracking-tight text-lg text-slate-900 uppercase">Social & Shailesh</span>
+        </div>
+        <div class="hidden lg:flex gap-8 text-[11px] font-bold uppercase tracking-widest text-slate-500">
+            <a href="#audience" class="hover:text-teal-600 transition-colors">Who Is This For?</a>
+            <a href="#outcomes" class="hover:text-teal-600 transition-colors">Outcomes</a>
+            <a href="#curriculum" class="hover:text-teal-600 transition-colors">The Pillars</a>
+            <a href="#tech-stack" class="hover:text-teal-600 transition-colors">Tech Stack</a>
+            <a href="#framework" class="hover:text-teal-600 transition-colors">PESTLE Matrix</a>
+            <a href="#ai-lab" class="hover:text-teal-600 transition-colors">Prompt Lab</a>
+            <a href="#faq" class="hover:text-teal-600 transition-colors">FAQs</a>
+        </div>
+        <div class="flex items-center gap-4">
+            <button onclick="downloadPDF()" class="hidden sm:inline-flex items-center gap-2 border border-slate-200 text-slate-700 hover:border-teal-600 hover:text-teal-600 px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all">
+                📥 Download PDF
+            </button>
+            <button onclick="scrollToCurriculum()" class="bg-slate-950 text-white px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider hover:bg-teal-600 transition-all shadow-md shadow-slate-900/10">
+                Explore Pillars
+            </button>
+        </div>
+    </div>
+</nav>
+
+<section class="pt-36 pb-12 px-6 bg-gradient-to-b from-slate-50/50 to-white">
+    <div class="max-w-5xl mx-auto text-center">
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-teal-50 border border-teal-100/50 mb-8 animate-fade">
+            <span class="relative flex h-2 w-2">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-teal-400 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2 w-2 bg-teal-500"></span>
+            </span>
+            <span class="text-[10px] font-black uppercase tracking-[0.25em] text-teal-700">Digital Workspace Hub</span>
+        </div>
+        
+        <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight mb-8 leading-[1.12] text-slate-900">
+            Social and Shailesh <br/> 
+            <span class="text-gradient block mt-3 font-extrabold text-3xl md:text-5xl">Content Engineering Masterclass for UPSC Industry</span>
+        </h1>
+        
+        <p class="text-lg md:text-xl text-slate-500 max-w-3xl mx-auto leading-relaxed mb-12 serif-text italic">
+            "Learn the exact systems used to build high-value UPSC courses, answer-writing programs, and curriculum frameworks for India's leading EdTech platforms."
+        </p>
+        
+        <div class="flex flex-col sm:flex-row justify-center items-center gap-4 mb-12">
+            <button onclick="scrollToCurriculum()" class="w-full sm:w-auto bg-teal-600 hover:bg-teal-700 text-white px-8 py-4 rounded-full text-xs font-bold uppercase tracking-widest shadow-lg shadow-teal-500/20 transition-all">
+                🎯 View 7 Pillars
+            </button>
+            <button onclick="downloadPDF()" class="w-full sm:w-auto border border-slate-200 hover:border-slate-400 text-slate-700 px-8 py-4 rounded-full text-xs font-bold uppercase tracking-widest transition-all">
+                📥 Download Curriculum Booklet
+            </button>
+        </div>
+    </div>
+</section>
+
+<main class="max-w-7xl mx-auto px-6 pb-32 space-y-36">
+
+    <!-- Section: Who Is This For? -->
+    <section id="audience" class="scroll-mt-28">
+        <div class="mb-16 text-center max-w-3xl mx-auto">
+            <span class="text-teal-600 text-xs font-black uppercase tracking-[0.2em] mb-2 block animate-fade">Target Profile Matrix</span>
+            <h2 class="text-4xl font-extrabold tracking-tight text-slate-900 mb-4 serif-text italic">Who Should Join?</h2>
+            <p class="text-slate-500 leading-relaxed text-sm md:text-base">
+                This masterclass is engineered systematically for creators, experts, and candidates looking to transform their academic capability into professional, high-income assets.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <!-- Card 1: UPSC Educators -->
+            <div class="card-hover bg-slate-50/40 p-8 rounded-[2rem] flex flex-col justify-between h-[300px]">
+                <div>
+                    <div class="w-12 h-12 bg-teal-50 rounded-2xl flex items-center justify-center mb-6 border border-teal-100/50 shadow-sm text-teal-600">
+                        <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">UPSC Educators</h3>
+                    <p class="text-xs text-slate-500 leading-relaxed">
+                        Turn subject expertise into structured teaching products, high-yield lecture resources, and standard valuation answer keys.
+                    </p>
+                </div>
+                <span class="text-[9px] font-black uppercase text-teal-600 tracking-wider">Teaching Assets</span>
+            </div>
+
+            <!-- Card 2: Content Strategists -->
+            <div class="card-hover bg-slate-50/40 p-8 rounded-[2rem] flex flex-col justify-between h-[300px]">
+                <div>
+                    <div class="w-12 h-12 bg-teal-50 rounded-2xl flex items-center justify-center mb-6 border border-teal-100/50 shadow-sm text-teal-600">
+                        <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">Content Strategists</h3>
+                    <p class="text-xs text-slate-500 leading-relaxed">
+                        Build scalable notes, structured study programs, high-retention current affairs, and comprehensive academic systems.
+                    </p>
+                </div>
+                <span class="text-[9px] font-black uppercase text-teal-600 tracking-wider">Systemic Design</span>
+            </div>
+
+            <!-- Card 3: Freelance Curriculum Designers -->
+            <div class="card-hover bg-slate-50/40 p-8 rounded-[2rem] flex flex-col justify-between h-[300px]">
+                <div>
+                    <div class="w-12 h-12 bg-teal-50 rounded-2xl flex items-center justify-center mb-6 border border-teal-100/50 shadow-sm text-teal-600">
+                        <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">Freelance Designers</h3>
+                    <p class="text-xs text-slate-500 leading-relaxed">
+                        Learn how to position your skills, structure professional outreach campaigns, and charge premium monthly retainers.
+                    </p>
+                </div>
+                <span class="text-[9px] font-black uppercase text-teal-600 tracking-wider">Premium Retainers</span>
+            </div>
+
+            <!-- Card 4: Aspirants Exploring Alternatives -->
+            <div class="card-hover bg-slate-50/40 p-8 rounded-[2rem] flex flex-col justify-between h-[300px]">
+                <div>
+                    <div class="w-12 h-12 bg-teal-50 rounded-2xl flex items-center justify-center mb-6 border border-teal-100/50 shadow-sm text-teal-600">
+                        <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">Career Alternators</h3>
+                    <p class="text-xs text-slate-500 leading-relaxed">
+                        Monetize your hard-earned UPSC knowledge base beyond the examination boundary in the growing ₹10,000Cr EdTech market.
+                    </p>
+                </div>
+                <span class="text-[9px] font-black uppercase text-teal-600 tracking-wider">Monetization</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEW SECTION: Masterclass Outcomes -->
+    <section id="outcomes" class="scroll-mt-28">
+        <div class="mb-16 text-center max-w-3xl mx-auto">
+            <span class="text-teal-600 text-xs font-black uppercase tracking-[0.2em] mb-2 block animate-fade">Measurable Capabilities</span>
+            <h2 class="text-4xl font-extrabold tracking-tight text-slate-900 mb-4 serif-text italic">After This Masterclass, You Will Be Able To:</h2>
+            <p class="text-slate-500 leading-relaxed text-sm md:text-base">
+                Achieve concrete, execution-ready competencies designed to immediately validate your high-value status in the UPSC publishing and corporate EdTech landscape.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Outcome 1 -->
+            <div class="card-hover bg-slate-50/40 p-8 rounded-[2.5rem] flex flex-col justify-between h-[240px] border border-slate-100">
+                <div>
+                    <div class="flex items-center gap-3.5 mb-4">
+                        <div class="w-8 h-8 rounded-full bg-teal-50 border border-teal-200/50 flex items-center justify-center text-teal-600 font-extrabold text-sm select-none">✓</div>
+                        <h3 class="text-base font-extrabold text-slate-900">Build a complete UPSC course independently</h3>
+                    </div>
+                    <p class="text-xs text-slate-500 leading-relaxed">
+                        Map and formulate comprehensive GS paper syllabi, structure session deliverables chronologically, and establish absolute academic cohesion without external supervision.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Outcome 2 -->
+            <div class="card-hover bg-slate-50/40 p-8 rounded-[2.5rem] flex flex-col justify-between h-[240px] border border-slate-100">
+                <div>
+                    <div class="flex items-center gap-3.5 mb-4">
+                        <div class="w-8 h-8 rounded-full bg-teal-50 border border-teal-200/50 flex items-center justify-center text-teal-600 font-extrabold text-sm select-none">✓</div>
+                        <h3 class="text-base font-extrabold text-slate-900">Design mentorship ecosystems</h3>
+                    </div>
+                    <p class="text-xs text-slate-500 leading-relaxed">
+                        Engineer analytical feedback diagnostic rubrics, attempt diagnostics maps, and performance trackers to pinpoint and resolve student weaknesses systematically.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Outcome 3 -->
+            <div class="card-hover bg-slate-50/40 p-8 rounded-[2.5rem] flex flex-col justify-between h-[240px] border border-slate-100">
+                <div>
+                    <div class="flex items-center gap-3.5 mb-4">
+                        <div class="w-8 h-8 rounded-full bg-teal-50 border border-teal-200/50 flex items-center justify-center text-teal-600 font-extrabold text-sm select-none">✓</div>
+                        <h3 class="text-base font-extrabold text-slate-900">Create premium educational assets</h3>
+                    </div>
+                    <p class="text-xs text-slate-500 leading-relaxed">
+                        Publish publication-grade answer keys, value enrichment sheets (VES), and strategic mind-mapping diagrams that command top premium billing.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Outcome 4 -->
+            <div class="card-hover bg-slate-50/40 p-8 rounded-[2.5rem] flex flex-col justify-between h-[240px] border border-slate-100">
+                <div>
+                    <div class="flex items-center gap-3.5 mb-4">
+                        <div class="w-8 h-8 rounded-full bg-teal-50 border border-teal-200/50 flex items-center justify-center text-teal-600 font-extrabold text-sm select-none">✓</div>
+                        <h3 class="text-base font-extrabold text-slate-900">Use AI without compromising rigour</h3>
+                    </div>
+                    <p class="text-xs text-slate-500 leading-relaxed">
+                        Deploy robust LLM system commands and multi-agent grading pathways (Claude & Gemini) to augment execution capacity while ensuring error-free publications.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Outcome 5 -->
+            <div class="card-hover bg-slate-50/40 p-8 rounded-[2.5rem] flex flex-col justify-between h-[240px] border border-slate-100">
+                <div>
+                    <div class="flex items-center gap-3.5 mb-4">
+                        <div class="w-8 h-8 rounded-full bg-teal-50 border border-teal-200/50 flex items-center justify-center text-teal-600 font-extrabold text-sm select-none">✓</div>
+                        <h3 class="text-base font-extrabold text-slate-900">Work as a curriculum consultant</h3>
+                    </div>
+                    <p class="text-xs text-slate-500 leading-relaxed">
+                        Navigate corporate EdTech negotiations with confidence, auditing existing test series, proposing diagnostic modifications, and securing high-profile contracts.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Outcome 6 -->
+            <div class="card-hover bg-slate-50/40 p-8 rounded-[2.5rem] flex flex-col justify-between h-[240px] border border-slate-100">
+                <div>
+                    <div class="flex items-center gap-3.5 mb-4">
+                        <div class="w-8 h-8 rounded-full bg-teal-50 border border-teal-200/50 flex items-center justify-center text-teal-600 font-extrabold text-sm select-none">✓</div>
+                        <h3 class="text-base font-extrabold text-slate-900">Build six-figure side income</h3>
+                    </div>
+                    <p class="text-xs text-slate-500 leading-relaxed">
+                        Construct highly optimized outbound campaigns and portfolio assets that secure lucrative retainer models from leading Indian prep platforms.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Detailed Multi-Tiered Curriculum -->
+    <section id="curriculum" class="scroll-mt-28">
+        <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
+            <div class="max-w-2xl">
+                <span class="text-teal-600 text-xs font-black uppercase tracking-[0.2em] mb-2 block">Comprehensive Blueprint</span>
+                <h2 class="text-4xl font-extrabold tracking-tight text-slate-900 mb-4">The Multi-Tiered Curriculum Ecosystem</h2>
+                <p class="text-slate-500">From mapping high-paying market dynamics and establishing fundamental digital tools, to generating high-fidelity curriculum, visual assets, and business monetizations.</p>
+            </div>
+            <div class="text-right hidden md:block">
+                <span class="text-6xl font-black text-slate-100">P1—P7</span>
+            </div>
+        </div>
+
+        <!-- The 7 Pillar Grid Stack -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            
+            <!-- PILLAR 1 -->
+            <div onclick="openModule(1)" class="card-hover bg-slate-50/40 p-8 rounded-[2rem] cursor-pointer group flex flex-col justify-between h-[360px]">
+                <div>
+                    <div class="w-12 h-12 bg-white rounded-2xl flex items-center justify-center mb-6 shadow-sm border border-slate-100 group-hover:bg-teal-600 group-hover:text-white transition-all duration-300">
+                        <span class="font-bold text-sm">P1</span>
+                    </div>
+                    <span class="text-[10px] font-black uppercase text-teal-600 tracking-wider">Foundation Pillar</span>
+                    <h3 class="text-xl font-bold mt-2 mb-3 text-slate-900">Understanding the Market</h3>
+                    <p class="text-sm text-slate-500 leading-relaxed line-clamp-3">
+                        The economics of the $1B+ UPSC EdTech ecosystem. Map high-paying freelance niches, in-house retainer setups, and agency monetization models.
+                    </p>
+                </div>
+                <div class="flex items-center justify-between pt-4 border-t border-slate-100/60 text-xs font-semibold text-teal-600">
+                    <span>Explore Sub-themes</span>
+                    <span class="group-hover:translate-x-1 transition-transform">→</span>
+                </div>
+            </div>
+            
+            <!-- PILLAR 2 -->
+            <div onclick="openModule(2)" class="card-hover bg-slate-50/40 p-8 rounded-[2rem] cursor-pointer group flex flex-col justify-between h-[360px]">
+                <div>
+                    <div class="w-12 h-12 bg-white rounded-2xl flex items-center justify-center mb-6 shadow-sm border border-slate-100 group-hover:bg-teal-600 group-hover:text-white transition-all duration-300">
+                        <span class="font-bold text-sm">P2</span>
+                    </div>
+                    <span class="text-[10px] font-black uppercase text-teal-600 tracking-wider">Productivity Stack</span>
+                    <h3 class="text-xl font-bold mt-2 mb-3 text-slate-900">Basic Tools of the Trade</h3>
+                    <p class="text-sm text-slate-500 leading-relaxed line-clamp-3">
+                        Master the 12-part technical ecosystem: Google Workspace (Docs, Sheets, Slides, AI Cloud, AI Studio, Sites), NotebookLM, Gemini, GitHub, and Midjourney.
+                    </p>
+                </div>
+                <div class="flex items-center justify-between pt-4 border-t border-slate-100/60 text-xs font-semibold text-teal-600">
+                    <span>Explore Sub-themes</span>
+                    <span class="group-hover:translate-x-1 transition-transform">→</span>
+                </div>
+            </div>
+
+            <!-- PILLAR 3 -->
+            <div onclick="openModule(3)" class="card-hover bg-slate-50/40 p-8 rounded-[2rem] cursor-pointer group flex flex-col justify-between h-[360px]">
+                <div>
+                    <div class="w-12 h-12 bg-white rounded-2xl flex items-center justify-center mb-6 shadow-sm border border-slate-100 group-hover:bg-teal-600 group-hover:text-white transition-all duration-300">
+                        <span class="font-bold text-sm">P3</span>
+                    </div>
+                    <span class="text-[10px] font-black uppercase text-teal-600 tracking-wider">Core Essentials</span>
+                    <h3 class="text-xl font-bold mt-2 mb-3 text-slate-900">Basic Needs (Foundation)</h3>
+                    <p class="text-sm text-slate-500 leading-relaxed line-clamp-3">
+                        Mastering candidate attempt diagnostics, active reading speed, error-finding pipelines, niche optional mapping, scaling, and operational budgets.
+                    </p>
+                </div>
+                <div class="flex items-center justify-between pt-4 border-t border-slate-100/60 text-xs font-semibold text-teal-600">
+                    <span>Explore Sub-themes</span>
+                    <span class="group-hover:translate-x-1 transition-transform">→</span>
+                </div>
+            </div>
+
+            <!-- PILLAR 4 -->
+            <div onclick="openModule(4)" class="card-hover bg-slate-50/40 p-8 rounded-[2rem] cursor-pointer group flex flex-col justify-between h-[360px]">
+                <div>
+                    <div class="w-12 h-12 bg-white rounded-2xl flex items-center justify-center mb-6 shadow-sm border border-slate-100 group-hover:bg-teal-600 group-hover:text-white transition-all duration-300">
+                        <span class="font-bold text-sm">P4</span>
+                    </div>
+                    <span class="text-[10px] font-black uppercase text-teal-600 tracking-wider">Structuring Frameworks</span>
+                    <h3 class="text-xl font-bold mt-2 mb-3 text-slate-900">Advanced Sourcing Engine</h3>
+                    <p class="text-sm text-slate-500 leading-relaxed line-clamp-3">
+                        Mine NITI Aayog, ARC, and Economic Surveys. Scale value-addition files, map public policy lifecycles, and compile high-yield index templates.
+                    </p>
+                </div>
+                <div class="flex items-center justify-between pt-4 border-t border-slate-100/60 text-xs font-semibold text-teal-600">
+                    <span>Explore Sub-themes</span>
+                    <span class="group-hover:translate-x-1 transition-transform">→</span>
+                </div>
+            </div>
+
+            <!-- PILLAR 5 -->
+            <div onclick="openModule(5)" class="card-hover bg-slate-50/40 p-8 rounded-[2rem] cursor-pointer group flex flex-col justify-between h-[360px]">
+                <div>
+                    <div class="w-12 h-12 bg-white rounded-2xl flex items-center justify-center mb-6 shadow-sm border border-slate-100 group-hover:bg-teal-600 group-hover:text-white transition-all duration-300">
+                        <span class="font-bold text-sm">P5</span>
+                    </div>
+                    <span class="text-[10px] font-black uppercase text-teal-600 tracking-wider">Academic Artistry</span>
+                    <h3 class="text-xl font-bold mt-2 mb-3 text-slate-900">Lecture Pedagogy & Storyboards</h3>
+                    <p class="text-sm text-slate-500 leading-relaxed line-clamp-3">
+                        Apply the Assertion-Evidence Model to slide decks. Engineer narrative flow scripts, design quick-sketch cartography, and formulate rigorous mock exams.
+                    </p>
+                </div>
+                <div class="flex items-center justify-between pt-4 border-t border-slate-100/60 text-xs font-semibold text-teal-600">
+                    <span>Explore Sub-themes</span>
+                    <span class="group-hover:translate-x-1 transition-transform">→</span>
+                </div>
+            </div>
+
+            <!-- PILLAR 6 (AI Core) -->
+            <div onclick="openModule(6)" class="card-hover bg-slate-900 p-8 rounded-[2rem] cursor-pointer group flex flex-col justify-between h-[360px] relative overflow-hidden">
+                <div class="absolute -top-10 -right-10 w-32 h-32 bg-teal-500/10 blur-[40px] rounded-full"></div>
+                <div>
+                    <div class="w-12 h-12 bg-teal-600/20 text-teal-400 rounded-2xl flex items-center justify-center mb-6 shadow-sm border border-teal-500/20">
+                        <span class="font-bold text-sm">P6</span>
+                    </div>
+                    <span class="text-[10px] font-black uppercase text-teal-400 tracking-wider">Generative Tech</span>
+                    <h3 class="text-xl font-bold mt-2 mb-3 text-white">AI Automation Integrations</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed line-clamp-3">
+                        Develop system prompts for Claude and Gemini. Automate syllabus expansion, script grading evaluation loops, and construct synthetic MCQ databases.
+                    </p>
+                </div>
+                <div class="flex items-center justify-between pt-4 border-t border-slate-800 text-xs font-semibold text-teal-400">
+                    <span>Explore AI Blueprints</span>
+                    <span class="group-hover:translate-x-1 transition-transform">→</span>
+                </div>
+            </div>
+
+            <!-- PILLAR 7 (Business Expansion) -->
+            <div onclick="openModule(7)" class="card-hover bg-slate-50/40 p-8 rounded-[2rem] cursor-pointer group flex flex-col justify-between h-[360px] lg:col-span-3 lg:max-w-md lg:mx-auto w-full">
+                <div>
+                    <div class="w-12 h-12 bg-white rounded-2xl flex items-center justify-center mb-6 shadow-sm border border-slate-100 group-hover:bg-teal-600 group-hover:text-white transition-all duration-300">
+                        <span class="font-bold text-sm">P7</span>
+                    </div>
+                    <span class="text-[10px] font-black uppercase text-teal-600 tracking-wider">Wealth Generation</span>
+                    <h3 class="text-xl font-bold mt-2 mb-3 text-slate-900">Business Launch & Monetization</h3>
+                    <p class="text-sm text-slate-500 leading-relaxed line-clamp-3">
+                        Convert your design skills into standard high-yield retainer contracts, craft high-impact outbound decks, and establish your remote micro-agency.
+                    </p>
+                </div>
+                <div class="flex items-center justify-between pt-4 border-t border-slate-100/60 text-xs font-semibold text-teal-600">
+                    <span>Explore Launch Mechanics</span>
+                    <span class="group-hover:translate-x-1 transition-transform">→</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Section: The Modern UPSC Content Stack -->
+    <section id="tech-stack" class="pt-12">
+        <div class="mb-16">
+            <span class="text-teal-600 text-xs font-black uppercase tracking-[0.2em] mb-2 block">The Content Developer's Arsenal</span>
+            <h2 class="text-4xl font-extrabold tracking-tight text-slate-900 mb-4">The Modern UPSC Content Stack</h2>
+            <p class="text-slate-500 max-w-3xl leading-relaxed">
+                Elite UPSC content engineers do not just write; they leverage a robust, automated ecosystem. Master these 12 essential platforms, AI models, and visual frameworks to accelerate research, scale production, and build premium academic assets.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+            
+            <!-- Google Workspace -->
+            <div class="card-hover bg-slate-50/40 p-6 rounded-2xl border border-slate-100 flex flex-col justify-between h-[230px]">
+                <div>
+                    <div class="w-12 h-12 bg-red-50 rounded-xl flex items-center justify-center mb-4 border border-red-100/50 shadow-sm">
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="3" y="3" width="7" height="7" rx="1.5" fill="#4285F4"/>
+                            <rect x="14" y="3" width="7" height="7" rx="1.5" fill="#34A853"/>
+                            <rect x="3" y="14" width="7" height="7" rx="1.5" fill="#FBBC05"/>
+                            <rect x="14" y="14" width="7" height="7" rx="1.5" fill="#EA4335"/>
+                            <path d="M10 6.5H14" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="2 2"/>
+                            <path d="M6.5 10V14" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="2 2"/>
+                            <path d="M17.5 10V14" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="2 2"/>
+                            <path d="M10 17.5H14" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="2 2"/>
+                        </svg>
+                    </div>
+                    <h4 class="font-bold text-slate-900 text-sm mb-1.5">Google Workspace</h4>
+                    <p class="text-[11px] text-slate-500 leading-relaxed">
+                        Integrate collaborative <strong>Docs</strong>, metrics in <strong>Sheets</strong>, visual <strong>Slides</strong>, secure sandbox models (<strong>AI Cloud/Studio</strong>), and student <strong>Sites</strong> portals.
+                    </p>
+                </div>
+                <span class="text-[9px] font-black uppercase text-red-600 tracking-wider">Productivity Hub</span>
+            </div>
+
+            <!-- NotebookLM -->
+            <div class="card-hover bg-slate-50/40 p-6 rounded-2xl border border-slate-100 flex flex-col justify-between h-[230px]">
+                <div>
+                    <div class="w-12 h-12 bg-emerald-50 rounded-xl flex items-center justify-center mb-4 border border-emerald-100/50 shadow-sm">
+                        <svg class="w-6 h-6 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+                        </svg>
+                    </div>
+                    <h4 class="font-bold text-slate-900 text-sm mb-1.5">NotebookLM</h4>
+                    <p class="text-[11px] text-slate-500 leading-relaxed">
+                        Process 500-page Economic Surveys and ARC reports instantly to build cross-referenced source catalogs and automated podcasts.
+                    </p>
+                </div>
+                <span class="text-[9px] font-black uppercase text-emerald-600 tracking-wider">Source Analysis</span>
+            </div>
+
+            <!-- Gemini -->
+            <div class="card-hover bg-slate-50/40 p-6 rounded-2xl border border-slate-100 flex flex-col justify-between h-[230px]">
+                <div>
+                    <div class="w-12 h-12 bg-purple-50 rounded-xl flex items-center justify-center mb-4 border border-purple-100/50 shadow-sm">
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="gemini-grad-tool" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#3b82f6"/>
+                                    <stop offset="50%" stop-color="#8b5cf6"/>
+                                    <stop offset="100%" stop-color="#ec4899"/>
+                                </linearGradient>
+                            </defs>
+                            <path d="M12 2C12 2 12.5 8.5 14.5 10.5C16.5 12.5 22 12 22 12C22 12 16.5 11.5 14.5 13.5C12.5 15.5 12 22 12 22C12 22 11.5 15.5 9.5 13.5C7.5 11.5 2 12 2 12C2 12 7.5 12.5 9.5 10.5C11.5 8.5 12 2 12 2Z" fill="url(#gemini-grad-tool)"/>
+                        </svg>
+                    </div>
+                    <h4 class="font-bold text-slate-900 text-sm mb-1.5">Google Gemini</h4>
+                    <p class="text-[11px] text-slate-500 leading-relaxed">
+                        Leverage massive 2M token long-context windows to upload whole reference books and live-search current affairs citations.
+                    </p>
+                </div>
+                <span class="text-[9px] font-black uppercase text-purple-600 tracking-wider">Long-Context Reasoning</span>
+            </div>
+
+            <!-- GitHub -->
+            <div class="card-hover bg-slate-50/40 p-6 rounded-2xl border border-slate-100 flex flex-col justify-between h-[230px]">
+                <div>
+                    <div class="w-12 h-12 bg-slate-100 rounded-xl flex items-center justify-center mb-4 border border-slate-200 shadow-sm">
+                        <svg class="w-6 h-6 text-slate-800" fill="currentColor" viewBox="0 0 24 24">
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .646-.207 2.117.79A7.4 7.4 0 0112 6.844c.65.003 1.305.088 1.921.258 1.47-1.003 2.115-.79 2.115-.79.43 1.378.158 2.395.078 2.648.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.577.688.48C19.137 20.162 22 16.418 22 12c0-5.523-4.477-10-10-10z" />
+                        </svg>
+                    </div>
+                    <h4 class="font-bold text-slate-900 text-sm mb-1.5">GitHub</h4>
+                    <p class="text-[11px] text-slate-500 leading-relaxed">
+                        Apply software development version control to test series iterations, Markdown curriculum templates, and student notes.
+                    </p>
+                </div>
+                <span class="text-[9px] font-black uppercase text-slate-600 tracking-wider">Version Control</span>
+            </div>
+
+            <!-- AI Studio -->
+            <div class="card-hover bg-slate-50/40 p-6 rounded-2xl border border-slate-100 flex flex-col justify-between h-[230px]">
+                <div>
+                    <div class="w-12 h-12 bg-blue-50 rounded-xl flex items-center justify-center mb-4 border border-blue-100/50 shadow-sm">
+                        <svg class="w-6 h-6 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75 22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3-4.5 16.5" />
+                        </svg>
+                    </div>
+                    <h4 class="font-bold text-slate-900 text-sm mb-1.5">Google AI Studio</h4>
+                    <p class="text-[11px] text-slate-500 leading-relaxed">
+                        Prototype, fine-tune, and sandbox advanced multi-layered system instructions before API deployment.
+                    </p>
+                </div>
+                <span class="text-[9px] font-black uppercase text-blue-600 tracking-wider">Prompt Prototyping</span>
+            </div>
+
+            <!-- AI Cloud -->
+            <div class="card-hover bg-slate-50/40 p-6 rounded-2xl border border-slate-100 flex flex-col justify-between h-[230px]">
+                <div>
+                    <div class="w-12 h-12 bg-sky-50 rounded-xl flex items-center justify-center mb-4 border border-sky-100/50 shadow-sm">
+                        <svg class="w-6 h-6 text-sky-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 16.5V9.75m0 0 3 3m-3-3-3 3M6.75 19.5a4.5 4.5 0 01-1.41-8.775 5.25 5.25 0 0110.233-2.33 3 3 0 013.758 3.848A3.752 3.752 0 0118 19.5H6.75Z" />
+                        </svg>
+                    </div>
+                    <h4 class="font-bold text-slate-900 text-sm mb-1.5">AI Cloud</h4>
+                    <p class="text-[11px] text-slate-500 leading-relaxed">
+                        Deploy secure vector index hosting (RAG) to ensure LLM content production utilizes verified domestic database references.
+                    </p>
+                </div>
+                <span class="text-[9px] font-black uppercase text-sky-600 tracking-wider">Secure Infrastructure</span>
+            </div>
+
+            <!-- Midjourney -->
+            <div class="card-hover bg-slate-50/40 p-6 rounded-2xl border border-slate-100 flex flex-col justify-between h-[230px]">
+                <div>
+                    <div class="w-12 h-12 bg-gray-100 rounded-xl flex items-center justify-center mb-4 border border-gray-200 shadow-sm">
+                        <svg class="w-6 h-6 text-slate-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
+                        </svg>
+                    </div>
+                    <h4 class="font-bold text-slate-900 text-sm mb-1.5">Midjourney</h4>
+                    <p class="text-[11px] text-slate-500 leading-relaxed">
+                        Design evocative, publication-quality historical maps, sociological conceptual illustrations, and custom lecture assets.
+                    </p>
+                </div>
+                <span class="text-[9px] font-black uppercase text-gray-600 tracking-wider">Concept Artistry</span>
+            </div>
+
+            <!-- Canva -->
+            <div class="card-hover bg-slate-50/40 p-6 rounded-2xl border border-slate-100 flex flex-col justify-between h-[230px]">
+                <div>
+                    <div class="w-12 h-12 bg-indigo-50 rounded-xl flex items-center justify-center mb-4 border border-indigo-100/50 shadow-sm">
+                        <svg class="w-6 h-6 text-indigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9.53 16.122a3 3 0 00-5.78 1.128 2.25 2.25 0 01-2.4 2.245 4.5 4.5 0 008.4-2.245c0-.399-.078-.78-.22-1.128Zm0 0a15.998 15.998 0 003.388-1.62m-5.01-3.012a5.904 5.904 0 017.898 7.967M9.75 8.965a3 3 0 015.84-1.126 2.25 2.25 0 002.4-2.246 4.5 4.5 0 00-8.4 2.246c0 .399.078.78.22 1.126Zm0 0a15.996 15.996 0 01-3.388 1.62M14.25 15.035a5.903 5.903 0 00-7.898-7.968" />
+                        </svg>
+                    </div>
+                    <h4 class="font-bold text-slate-900 text-sm mb-1.5">Canva</h4>
+                    <p class="text-[11px] text-slate-500 leading-relaxed">
+                        Rapidly convert raw conceptual text structures into highly-polished infographic summaries, flashcards, and student deliverables.
+                    </p>
+                </div>
+                <span class="text-[9px] font-black uppercase text-indigo-600 tracking-wider">Graphic Publishing</span>
+            </div>
+
+            <!-- XMind -->
+            <div class="card-hover bg-slate-50/40 p-6 rounded-2xl border border-slate-100 flex flex-col justify-between h-[230px]">
+                <div>
+                    <div class="w-12 h-12 bg-orange-50 rounded-xl flex items-center justify-center mb-4 border border-orange-100/50 shadow-sm">
+                        <svg class="w-6 h-6 text-orange-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75" />
+                        </svg>
+                    </div>
+                    <h4 class="font-bold text-slate-900 text-sm mb-1.5">XMind</h4>
+                    <p class="text-[11px] text-slate-500 leading-relaxed">
+                        Deconstruct massive syllabus units into multi-level organic mind maps, allowing students to visualize conceptual linkages instantly.
+                    </p>
+                </div>
+                <span class="text-[9px] font-black uppercase text-orange-600 tracking-wider">Mind Mapping</span>
+            </div>
+
+            <!-- Claude -->
+            <div class="card-hover bg-slate-50/40 p-6 rounded-2xl border border-slate-100 flex flex-col justify-between h-[230px]">
+                <div>
+                    <div class="w-12 h-12 bg-amber-50 rounded-xl flex items-center justify-center mb-4 border border-amber-100/50 shadow-sm">
+                        <svg class="w-6 h-6 text-amber-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 21m0 0l-.813-5.096M9 21h7.5c.621 0 1.125-.504 1.125-1.125V18M9.813 15.904a4.5 4.5 0 017.747-4.057M9.813 15.904a4.486 4.486 0 00-1.813-3.154M17.56 11.847a4.5 4.5 0 01-7.747 4.057" />
+                        </svg>
+                    </div>
+                    <h4 class="font-bold text-slate-900 text-sm mb-1.5">Anthropic Claude</h4>
+                    <p class="text-[11px] text-slate-500 leading-relaxed">
+                        The ultimate standard for academic writing. Write flawless, unbiased administrative analysis and answer-writing frameworks.
+                    </p>
+                </div>
+                <span class="text-[9px] font-black uppercase text-amber-700 tracking-wider">Semantic Synthesis</span>
+            </div>
+
+            <!-- Perplexity -->
+            <div class="card-hover bg-slate-50/40 p-6 rounded-2xl border border-slate-100 flex flex-col justify-between h-[230px]">
+                <div>
+                    <div class="w-12 h-12 bg-teal-50 rounded-xl flex items-center justify-center mb-4 border border-teal-100/50 shadow-sm">
+                        <svg class="w-6 h-6 text-teal-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.637 10.637z" />
+                        </svg>
+                    </div>
+                    <h4 class="font-bold text-slate-900 text-sm mb-1.5">Perplexity AI</h4>
+                    <p class="text-[11px] text-slate-500 leading-relaxed">
+                        Conduct deep search investigations to locate the exact constitutional provisions, ministry databases, and scheme numbers instantly.
+                    </p>
+                </div>
+                <span class="text-[9px] font-black uppercase text-teal-600 tracking-wider">Real-Time Search</span>
+            </div>
+
+            <!-- AI Agents -->
+            <div class="card-hover bg-slate-50/40 p-6 rounded-2xl border border-slate-100 flex flex-col justify-between h-[230px]">
+                <div>
+                    <div class="w-12 h-12 bg-violet-50 rounded-xl flex items-center justify-center mb-4 border border-violet-100/50 shadow-sm">
+                        <svg class="w-6 h-6 text-violet-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75" />
+                        </svg>
+                    </div>
+                    <h4 class="font-bold text-slate-900 text-sm mb-1.5">AI Agent Systems</h4>
+                    <p class="text-[11px] text-slate-500 leading-relaxed">
+                        Design multi-agent workflows where agent roles (e.g., Researcher, Copywriter, Evaluator) pass and grade student deliverables dynamically.
+                    </p>
+                </div>
+                <span class="text-[9px] font-black uppercase text-violet-600 tracking-wider">Autonomous Pipelines</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Framework Visualizer (Radar) -->
+    <section id="framework" class="scroll-mt-28">
+        <div class="bg-slate-950 rounded-[3rem] p-8 md:p-20 text-white overflow-hidden relative">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center relative z-10">
+                <div>
+                    <span class="text-teal-400 text-xs font-black uppercase tracking-[0.25em] mb-3 block">Analytical Depth Mapping</span>
+                    <h2 class="text-4xl font-extrabold tracking-tight mb-4">Industry Intelligence Framework (PESTLE)</h2>
+                    <p class="text-slate-400 mb-10 leading-relaxed text-sm md:text-base">
+                        Learn how leading institutions analyse:
+                    </p>
+                    
+                    <!-- Beautiful 2-column grid representing the 6 core pillars -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <!-- P - Political Trends -->
+                        <div class="flex items-start gap-4 border-b border-slate-900 pb-4">
+                            <span class="text-teal-400 font-black text-xl leading-none mt-0.5 w-6">P</span>
+                            <div>
+                                <h4 class="font-bold text-white text-sm">Political Trends</h4>
+                                <p class="text-[10px] text-slate-500 uppercase tracking-wider mt-0.5">Federal Devolution, Legislative Reforms</p>
+                            </div>
+                        </div>
+                        <!-- E - Exam Evolution -->
+                        <div class="flex items-start gap-4 border-b border-slate-900 pb-4">
+                            <span class="text-teal-400 font-black text-xl leading-none mt-0.5 w-6">E</span>
+                            <div>
+                                <h4 class="font-bold text-white text-sm">Exam Evolution</h4>
+                                <p class="text-[10px] text-slate-500 uppercase tracking-wider mt-0.5">Syllabus Shifts, PYQ Matrix Traps</p>
+                            </div>
+                        </div>
+                        <!-- S - Student Behaviour -->
+                        <div class="flex items-start gap-4 border-b border-slate-900 pb-4">
+                            <span class="text-teal-400 font-black text-xl leading-none mt-0.5 w-6">S</span>
+                            <div>
+                                <h4 class="font-bold text-white text-sm">Student Behaviour</h4>
+                                <p class="text-[10px] text-slate-500 uppercase tracking-wider mt-0.5">Attempt Psychology, Learning Blocks</p>
+                            </div>
+                        </div>
+                        <!-- T - Technology Shifts -->
+                        <div class="flex items-start gap-4 border-b border-slate-900 pb-4">
+                            <span class="text-teal-400 font-black text-xl leading-none mt-0.5 w-6">T</span>
+                            <div>
+                                <h4 class="font-bold text-white text-sm">Technology Shifts</h4>
+                                <p class="text-[10px] text-slate-500 uppercase tracking-wider mt-0.5">Generative AI, LLM Prompt Workflows</p>
+                            </div>
+                        </div>
+                        <!-- L - Legal Risks -->
+                        <div class="flex items-start gap-4 border-b border-slate-900 pb-4">
+                            <span class="text-teal-400 font-black text-xl leading-none mt-0.5 w-6">L</span>
+                            <div>
+                                <h4 class="font-bold text-white text-sm">Legal Risks</h4>
+                                <p class="text-[10px] text-slate-500 uppercase tracking-wider mt-0.5">Copyrights, Platform Rules, Compliance</p>
+                            </div>
+                        </div>
+                        <!-- E - Economic Opportunities -->
+                        <div class="flex items-start gap-4 border-b border-slate-900 pb-4">
+                            <span class="text-teal-400 font-black text-xl leading-none mt-0.5 w-6">E</span>
+                            <div>
+                                <h4 class="font-bold text-white text-sm">Economic Opportunities</h4>
+                                <p class="text-[10px] text-slate-500 uppercase tracking-wider mt-0.5">Freelance Retainers, Niche Arbitrage</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex justify-center">
+                    <div class="chart-container">
+                        <canvas id="matrixChart"></canvas>
+                    </div>
+                </div>
+            </div>
+            <!-- Background Decoration -->
+            <div class="absolute top-0 right-0 w-96 h-96 bg-teal-500/5 blur-[120px] rounded-full"></div>
+        </div>
+    </section>
+
+    <!-- Section: AI Playbook Playground -->
+    <section id="ai-lab">
+        <div class="mb-12">
+            <span class="text-teal-600 text-xs font-black uppercase tracking-[0.2em] mb-2 block">Direct execution</span>
+            <h2 class="text-4xl font-extrabold tracking-tight mb-4 text-slate-900">AI Prompt Engineering Lab</h2>
+            <p class="text-slate-500">Deploy these highly-engineered prompts inside Claude or Gemini to instantly build premium UPSC assets.</p>
+        </div>
+
+        <div class="flex flex-col lg:flex-row gap-8 bg-slate-50 rounded-[2.5rem] p-4 border border-slate-100">
+            <div class="lg:w-1/3 p-4 space-y-3">
+                <button onclick="switchPlaybook('A')" id="btn-A" class="playbook-tab w-full text-left p-6 rounded-2xl bg-white shadow-sm border border-slate-100 transition-all active-playbook">
+                    <span class="text-[9px] font-black uppercase text-teal-600 block mb-1">PROMPT 1</span>
+                    <h4 class="font-bold text-slate-900 text-sm">Multi-Tier Expansion</h4>
+                    <p class="text-xs text-slate-400 mt-2">Dismantles broad syllabus terms into hierarchical lists.</p>
+                </button>
+                <button onclick="switchPlaybook('B')" id="btn-B" class="playbook-tab w-full text-left p-6 rounded-2xl hover:bg-white transition-all border border-transparent hover:border-slate-100">
+                    <span class="text-[9px] font-black uppercase text-slate-400 block mb-1">PROMPT 2</span>
+                    <h4 class="font-bold text-slate-900 text-sm">Policy Mining Core</h4>
+                    <p class="text-xs text-slate-400 mt-2">Sifts deep PDF reports into crisp academic takeaways.</p>
+                </button>
+                <button onclick="switchPlaybook('C')" id="btn-C" class="playbook-tab w-full text-left p-6 rounded-2xl hover:bg-white transition-all border border-transparent hover:border-slate-100">
+                    <span class="text-[9px] font-black uppercase text-slate-400 block mb-1">PROMPT 3</span>
+                    <h4 class="font-bold text-slate-900 text-sm">MCQ Trap Generator</h4>
+                    <p class="text-xs text-slate-400 mt-2">Builds rigorous Prelims questions with systemic distractors.</p>
+                </button>
+            </div>
+            <div class="lg:w-2/3 playbook-gradient rounded-[2rem] p-8 text-slate-300 font-mono text-xs leading-relaxed overflow-hidden relative min-h-[380px]">
+                <div class="flex items-center gap-2 mb-8 opacity-40">
+                    <div class="w-2.5 h-2.5 rounded-full bg-teal-500"></div>
+                    <span class="text-[9px] tracking-widest uppercase">CLAUDE_PRO_CORE_ENGINE_V3.5</span>
+                </div>
+                <div id="playbook-content" class="animate-fade space-y-4 max-h-[300px] overflow-y-auto pr-2">
+<span class="text-teal-400 font-bold block">// SYSTEM INSTRUCTION CONTEXT</span>
+"You are a Senior Academic Director. Deconstruct raw syllabus lines into exhaustive micro-themes."
+
+<span class="text-teal-400 font-bold block">// OUTPUT PARAMETERS</span>
+- Tier 1: Core Sub-Themes
+- Tier 2: Analytical Dimensions (PESTLE)
+- Tier 3: Statistical Indicators
+
+<span class="text-teal-400 font-bold block">// RESEARCH LOGIC RULES</span>
+Always include 3 landmark committee recommendations for each Tier 1 category.
+                </div>
+                <button onclick="copyLogic()" class="absolute bottom-6 right-6 px-6 py-2.5 bg-slate-800 text-teal-400 hover:text-white rounded-full text-[10px] uppercase font-black hover:bg-teal-600 transition-all border border-teal-500/15">Copy logic</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Interactive SaaS FAQ Section -->
+    <section id="faq" class="pt-12 scroll-mt-28">
+        <div class="mb-12">
+            <span class="text-teal-600 text-xs font-black uppercase tracking-[0.2em] mb-2 block">Common Inquiries</span>
+            <h2 class="text-4xl font-extrabold tracking-tight text-slate-900 mb-4">Frequently Asked Questions</h2>
+            <p class="text-slate-500 max-w-3xl leading-relaxed">
+                Have questions about transitioning into a professional UPSC Content Engineer? Explore our core program details to discover how you can scale your earnings and expertise.
+            </p>
+        </div>
+
+        <div class="max-w-4xl mx-auto space-y-4">
+            <!-- FAQ 1 -->
+            <div class="border border-slate-100 rounded-2xl bg-slate-50/55 overflow-hidden transition-all duration-300">
+                <button onclick="toggleFAQ(0)" class="w-full flex items-center justify-between p-6 text-left focus:outline-none">
+                    <span class="font-bold text-slate-900 text-sm md:text-base">Is this useful if I haven't cleared UPSC?</span>
+                    <svg id="faq-icon-0" class="w-5 h-5 text-teal-600 transform transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                    </svg>
+                </button>
+                <div id="faq-content-0" class="hidden px-6 pb-6 animate-fade">
+                    <p class="text-xs md:text-sm text-slate-500 leading-relaxed">
+                        <strong>Yes, absolutely.</strong> The UPSC EdTech sector values structural precision, syllabus comprehension, and pedagogical clarity far above exam rank. Many of the highest-paid content directors and curriculum architects inside multi-million dollar test prep platforms are former aspirants who successfully converted their deep domain knowledge into high-yield, structured content assets.
+                    </p>
+                </div>
+            </div>
+
+            <!-- FAQ 2 -->
+            <div class="border border-slate-100 rounded-2xl bg-slate-50/55 overflow-hidden transition-all duration-300">
+                <button onclick="toggleFAQ(1)" class="w-full flex items-center justify-between p-6 text-left focus:outline-none">
+                    <span class="font-bold text-slate-900 text-sm md:text-base">Do I need technical knowledge?</span>
+                    <svg id="faq-icon-1" class="w-5 h-5 text-teal-600 transform transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                    </svg>
+                </button>
+                <div id="faq-content-1" class="hidden px-6 pb-6 animate-fade">
+                    <p class="text-xs md:text-sm text-slate-500 leading-relaxed">
+                        <strong>No technical background is required.</strong> This masterclass starts completely from scratch. We will guide you step-by-step through our modernized digital toolkit—from collaborating inside Google Workspace and structuring source databases in NotebookLM, to executing advanced prompt engineering protocols with Claude and Gemini. If you can write an email, you can easily master these systems.
+                    </p>
+                </div>
+            </div>
+
+            <!-- FAQ 3 -->
+            <div class="border border-slate-100 rounded-2xl bg-slate-50/55 overflow-hidden transition-all duration-300">
+                <button onclick="toggleFAQ(2)" class="w-full flex items-center justify-between p-6 text-left focus:outline-none">
+                    <span class="font-bold text-slate-900 text-sm md:text-base">Will templates be provided?</span>
+                    <svg id="faq-icon-2" class="w-5 h-5 text-teal-600 transform transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                    </svg>
+                </button>
+                <div id="faq-content-2" class="hidden px-6 pb-6 animate-fade">
+                    <p class="text-xs md:text-sm text-slate-500 leading-relaxed">
+                        <strong>Yes, entirely.</strong> You will receive a robust digital blueprint archive containing production-ready system prompts for LLM miners, customizable Assertion-Evidence slide decks, structural comparative polity grids, MCQ distractor-trap frameworks, and ready-to-use outbound cold outreach sales scripts to secure EdTech clients immediately.
+                    </p>
+                </div>
+            </div>
+
+            <!-- FAQ 4 -->
+            <div class="border border-slate-100 rounded-2xl bg-slate-50/55 overflow-hidden transition-all duration-300">
+                <button onclick="toggleFAQ(3)" class="w-full flex items-center justify-between p-6 text-left focus:outline-none">
+                    <span class="font-bold text-slate-900 text-sm md:text-base">Is this only for educators?</span>
+                    <svg id="faq-icon-3" class="w-5 h-5 text-teal-600 transform transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                    </svg>
+                </button>
+                <div id="faq-content-3" class="hidden px-6 pb-6 animate-fade">
+                    <p class="text-xs md:text-sm text-slate-500 leading-relaxed">
+                        <strong>No.</strong> While educators and course creators use this program to build highly engaging, visually rich slide decks, it is equally optimized for aspirants seeking a robust, stable parallel income, freelance academic writers, researchers, subject matter experts (SMEs), and content evaluators looking to establish high-income freelance businesses.
+                    </p>
+                </div>
+            </div>
+
+            <!-- FAQ 5 -->
+            <div class="border border-slate-100 rounded-2xl bg-slate-50/55 overflow-hidden transition-all duration-300">
+                <button onclick="toggleFAQ(4)" class="w-full flex items-center justify-between p-6 text-left focus:outline-none">
+                    <span class="font-bold text-slate-900 text-sm md:text-base">Can this help me freelance?</span>
+                    <svg id="faq-icon-4" class="w-5 h-5 text-teal-600 transform transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                    </svg>
+                </button>
+                <div id="faq-content-4" class="hidden px-6 pb-6 animate-fade">
+                    <p class="text-xs md:text-sm text-slate-500 leading-relaxed">
+                        <strong>Yes, this is a core objective of our program.</strong> Pillar 7 is completely dedicated to professional sales, career launch, outbound campaigns, and micro-agency structuring. We will teach you how to write professional proposals, package your digital portfolios, pitch directly to EdTech founders, and secure freelance retainer contracts ranging from ₹50,000 to ₹1.5 Lakh per month.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="pt-24 border-t border-slate-100 flex flex-col md:flex-row justify-between items-center gap-6">
+        <div class="flex items-center gap-3">
+            <div class="w-8 h-8 bg-slate-900 rounded-lg flex items-center justify-center">
+                <span class="text-teal-400 font-black text-xs">SS</span>
+            </div>
+            <span class="font-bold text-xs tracking-wider text-slate-900 uppercase">SOCIAL & SHAILESH</span>
+        </div>
+        <p class="text-[10px] font-bold uppercase tracking-widest text-slate-400 text-center md:text-left">© 2026 Social and Shailesh • Content Engineering Masterclass for UPSC Industry</p>
+        <div class="flex gap-6 text-[10px] font-bold uppercase tracking-widest text-slate-400">
+            <a href="#" class="hover:text-teal-600">Privacy</a>
+            <a href="#" class="hover:text-teal-600">Syllabus</a>
+        </div>
+    </footer>
+
+</main>
+
+<!-- Detailed Module Overlay (Verteal Design Theme) -->
+<div id="module-overlay" class="fixed inset-0 z-[100] bg-slate-950/80 backdrop-blur-xl hidden flex items-center justify-center p-4 md:p-6">
+    <div class="bg-white rounded-[2.5rem] shadow-2xl max-w-3xl w-full p-8 md:p-12 relative border border-slate-100 max-h-[90vh] overflow-y-auto">
+        <button onclick="closeModule()" class="absolute top-6 right-6 w-11 h-11 bg-slate-50 hover:bg-slate-100 text-slate-700 rounded-full flex items-center justify-center font-bold text-sm transition-all border border-slate-100">✕</button>
+        <div id="overlay-content">
+            <!-- Dynamic detailed content gets injected here -->
+        </div>
+    </div>
+</div>
+
+<!-- Whitepaper print-optimized PDF Syllabus Booklet template (Off-screen) -->
+<div id="pdf-template" style="display: none; font-family: 'Plus Jakarta Sans', sans-serif;" class="p-12 text-slate-900 bg-white leading-relaxed">
+    <div class="text-center py-16 border-b-4 border-teal-600 mb-12">
+        <h1 class="text-4xl font-black uppercase tracking-tight text-slate-900 mb-2">Social and Shailesh</h1>
+        <p class="text-teal-600 font-bold uppercase tracking-widest text-sm mb-8">Content Engineering Masterclass for UPSC Industry</p>
+        <div class="h-1 w-24 bg-teal-500 mx-auto my-6"></div>
+        <p class="text-xs text-slate-500 italic max-w-2xl mx-auto">The ultimate corporate-standard training guide to turning UPSC static & dynamic insights into multi-million-rupee professional courses, mock series, and visual presentation curricula.</p>
+    </div>
+    
+    <div class="html2pdf__page-break"></div>
+    
+    <div class="mb-12">
+        <h2 class="text-2xl font-bold uppercase border-b border-slate-200 pb-2 mb-6 text-slate-900">The 7 Pillars of UPSC Content Engineering</h2>
+        <div class="space-y-8 text-xs">
+            <div>
+                <h3 class="text-sm font-black text-teal-700">Pillar 1: Understanding the Market</h3>
+                <p class="text-slate-600 mt-1">Economics of the UPSC coaching industry, freelance paper pricing structures (₹4k-₹7k), custom monthly retainers (₹50k-₹1.5L), and high-paying optional subject niches.</p>
+            </div>
+            <div>
+                <h3 class="text-sm font-black text-teal-700">Pillar 2: Basic Tools of the Trade</h3>
+                <p class="text-slate-600 mt-1">The 12-part technical ecosystem featuring Google Workspace (Docs, Sheets, Slides, AI Cloud, AI Studio, Sites), NotebookLM, Gemini, GitHub, and Midjourney.</p>
+            </div>
+            <div>
+                <h3 class="text-sm font-black text-teal-700">Pillar 3: Basic Needs (Foundation Pillars)</h3>
+                <p class="text-slate-600 mt-1">Core analytics: candidate attempt psychology, active skimming methods, error-finding filters, scaling systems, and subscription model management.</p>
+            </div>
+            <div>
+                <h3 class="text-sm font-black text-teal-700">Pillar 4: Advanced Sourcing Engine</h3>
+                <p class="text-slate-600 mt-1">Mining premium data pools: NITI Aayog policy agendas, Economic Survey charts, 2nd ARC recommendations, and major constitutional cases.</p>
+            </div>
+            <div>
+                <h3 class="text-sm font-black text-teal-700">Pillar 5: Lecture Pedagogy & Storyboards</h3>
+                <p class="text-slate-600 mt-1">Creating high-retention classrooms: Assertion-Evidence visual slide frameworks, the 3-act narrative script, and diagnostic mock test writing.</p>
+            </div>
+            <div>
+                <h3 class="text-sm font-black text-teal-700">Pillar 6: AI Automation Integrations</h3>
+                <p class="text-slate-600 mt-1">Automating curriculum design: Claude/Gemini system prompts, automated document miners, and synthetic Prelims MCQ generation loops.</p>
+            </div>
+            <div>
+                <h3 class="text-sm font-black text-teal-700">Pillar 7: Business Launch & Monetization</h3>
+                <p class="text-slate-600 mt-1">Career acceleration: designing professional digital portfolios, running outbound campaigns to EdTech founders, and scaling into micro-agencies.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Consolidated single script block to prevent duplicate declarations and load errors -->
+<script>
+    // 1. AI Prompt Playbooks configuration data
+    const playbooks = {
+        'A': {
+            title: 'Syllabus Expansion',
+            content: `<span class="text-teal-400 font-bold block">// SYSTEM INSTRUCTION CONTEXT</span>\n"You are a Senior Academic Director. Deconstruct raw syllabus lines into exhaustive micro-themes."\n\n<span class="text-teal-400 font-bold block">// OUTPUT PARAMETERS</span>\n- Tier 1: Core Sub-Themes\n- Tier 2: Analytical Dimensions (PESTLE)\n- Tier 3: Statistical Indicators\n\n<span class="text-teal-400 font-bold block">// RESEARCH LOGIC RULES</span>\nAlways include 3 landmark committee recommendations for each Tier 1 category.`
+        },
+        'B': {
+            title: 'Document Mining',
+            content: `<span class="text-teal-400 font-bold block">// SYSTEM INSTRUCTION CONTEXT</span>\n"You are an expert Policy Analyst. Extract targeted info from committee reports."\n\n<span class="text-teal-400 font-bold block">// OUTPUT ARCHITECTURE</span>\n1. Core Issue (Problem Diagnosis)\n2. 4 Key Bottlenecks (Identified by report)\n3. 5 Actionable Recommendations\n4. High-Impact Value-Add Quotes.`
+        },
+        'C': {
+            title: 'MCQ Engine',
+            content: `<span class="text-teal-400 font-bold block">// SYSTEM INSTRUCTION CONTEXT</span>\n"You are a senior UPSC Prelims Examiner. Draft conceptually rigorous MCQs."\n\n<span class="text-teal-400 font-bold block">// EXTRACTION INSTRUCTIONS</span>\n- Statements must test regulatory overlaps.\n- One statement must contain a subtle administrative trap.\n- Use new pattern options: "Only one", "Only two".`
+        }
+    };
+
+    // 2. Syllabus Pillars deconstruction metadata (P1 - P7)
+    const modulesData = {
+        1: { 
+            title: "Understanding the Market", 
+            badge: "Pillar 01 — Commercial Economics",
+            desc: "UPSC CSE content creation is a highly professional business. Understanding how EdTech, offline institutes, and content agencies function determines how much you can charge.",
+            sections: [
+                {
+                    heading: "The Industry Valuation",
+                    text: "UPSC coaching and publishing is a ₹10,000 Crore industry in India. Content is the primary engine behind test series, daily current affairs portals, monthly magazines, and basic foundation courses."
+                },
+                {
+                    heading: "Freelance vs Retainer vs Agency Models",
+                    text: "Learn to build multiple income channels. We teach pricing strategies: from ₹4,000 to ₹7,000 per full-length Mains test paper, or retainer models charging ₹50,000 to ₹1.5 Lakh per month for modular course design."
+                }
+            ]
+        },
+        2: { 
+            title: "Basic Tools of the Trade", 
+            badge: "Pillar 02 — Digital Toolchain",
+            desc: "The elite content developer's technology stack is a strategic asset. Traditional text processors fail when building modern, highly scalable curriculum systems. Master our comprehensive 12-part digital suite:",
+            sections: [
+                {
+                    heading: "1. Google Workspace Suite (Docs, Sheets, Slides, Sites, AI Cloud, AI Studio)",
+                    text: "Utilize Docs for cloud-collaborative script writing, Sheets for tracking PYQs/mark allocations, Slides for visual storyboards, AI Studio for sandbox fine-tuning, AI Cloud for secure databases, and Google Sites to deploy student portals."
+                },
+                {
+                    heading: "2. Semantic Research (NotebookLM & Perplexity)",
+                    text: "Deploy NotebookLM for synthetic source mining. Process dense, 500-page government books to cross-reference primary sources instantly. Use Perplexity AI as a lifestyle verification engine for live government figures and statistical trends."
+                }
+            ]
+        },
+        3: { 
+            title: "Basic Needs (Foundation Pillars)", 
+            badge: "Pillar 03 — Core Foundation DNA",
+            desc: "Before drafting advanced materials, a developer must decode the exact cognitive, pedagogical, and operational metrics required to sustain and scale top-tier educational assets.",
+            sections: [
+                {
+                    heading: "Attempt Diagnostics & Psychology",
+                    text: "Deconstruct the profile of modern UPSC aspirants. Diagnose why candidates stumble across attempts (e.g., 1st attempt raw content gaps vs. 4th attempt answer-writing fatigue). Learn to build targeted remedial materials."
+                },
+                {
+                    heading: "Systemic Error Finding & QC Pipelines",
+                    text: "Design rigorous, multi-layered quality control standards. Learn to scan curricula for factual inconsistencies, out-of-date statistics, and linguistic bias."
+                }
+            ]
+        },
+        4: { 
+            title: "Advanced Sourcing Engine", 
+            badge: "Pillar 04 — Source Mining Architecture",
+            desc: "Discover where to source premium, high-impact administrative insights that regular candidates miss.",
+            sections: [
+                {
+                    heading: "Mining NITI Aayog & Economic Surveys",
+                    text: "Learn how to extract structural analytical graphics, economic theories (e.g., investment-led growth), and long-term vision benchmarks to enrich study material."
+                }
+            ]
+        },
+        5: { 
+            title: "Lecture Pedagogy & Storyboards", 
+            badge: "Pillar 05 — Academic Presentation",
+            desc: "How to design curriculum materials that make lectures highly engaging, easy to digest, and memorable.",
+            sections: [
+                {
+                    heading: "Assertion-Evidence Slide Design",
+                    text: "Replace text-heavy bullet lists with dynamic slides. Every slide starts with a strong, evidence-backed assertion complemented by high-clarity data or visual diagrams."
+                }
+            ]
+        },
+        6: { 
+            title: "AI Automation Integrations", 
+            badge: "Pillar 06 — Generative AI Workflows",
+            desc: "Automate heavy-duty academic research and scale your output capacity tenfold using advanced prompt engineering.",
+            sections: [
+                {
+                    heading: "Syllabus Expansion Prompt Pipelines",
+                    text: "Write complex, multi-tiered prompt scripts to generate highly detailed study guides and syllabi from simple topics in under 30 seconds."
+                }
+            ]
+        },
+        7: { 
+            title: "Business Launch & Monetization", 
+            badge: "Pillar 07 — Enterprise Architect",
+            desc: "The ultimate business capstone: taking your master development skills to market and securing highly lucrative contracts.",
+            sections: [
+                {
+                    heading: "High-Yield Portfolio Assembly",
+                    text: "Construct a professional, digital developer portfolio demonstrating deep syllabus analysis, sample slide layouts, and premium mock answer keys."
+                }
+            ]
+        }
+    };
+
+    // 3. Playbook Playground Switcher
+    function switchPlaybook(id) {
+        document.querySelectorAll('.playbook-tab').forEach(btn => {
+            btn.classList.remove('bg-white', 'shadow-sm', 'border-slate-100');
+            btn.classList.add('border-transparent');
+            btn.querySelector('span').classList.replace('text-teal-600', 'text-slate-400');
+        });
+        
+        const active = document.getElementById('btn-' + id);
+        if (active) {
+            active.classList.add('bg-white', 'shadow-sm', 'border-slate-100');
+            active.classList.remove('border-transparent');
+            active.querySelector('span').classList.replace('text-slate-400', 'text-teal-600');
+        }
+        
+        const content = document.getElementById('playbook-content');
+        content.classList.remove('animate-fade');
+        void content.offsetWidth; // Reset animation trigger
+        content.innerHTML = playbooks[id].content;
+        content.classList.add('animate-fade');
+    }
+
+    // 4. Clipboard Logic Copier
+    function copyLogic() {
+        const textToCopy = document.getElementById('playbook-content').innerText;
+        const el = document.createElement('textarea');
+        el.value = textToCopy;
+        document.body.appendChild(el);
+        el.select();
+        document.execCommand('copy');
+        document.body.removeChild(el);
+
+        const toast = document.createElement('div');
+        toast.className = 'fixed bottom-10 left-1/2 -translate-x-1/2 z-[150] bg-slate-900 text-teal-400 border border-teal-500/20 px-6 py-4 rounded-full text-xs font-bold uppercase tracking-wider shadow-2xl animate-fade flex items-center gap-2';
+        toast.innerHTML = '⚡ Copy Success: Playbook logic stored to clipboard';
+        document.body.appendChild(toast);
+        setTimeout(() => toast.remove(), 2200);
+    }
+
+    // 5. Whitepaper PDF Generator
+    async function downloadPDF() {
+        const element = document.getElementById('pdf-template');
+        element.style.display = 'block';
+        
+        const opt = {
+            margin:       12,
+            filename:     'Social_and_Shailesh_UPSC_Content_Engineering_Masterclass.pdf',
+            image:        { type: 'jpeg', quality: 0.98 },
+            html2canvas:  { scale: 2, useCORS: true },
+            jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' }
+        };
+
+        const toast = document.createElement('div');
+        toast.className = 'fixed bottom-10 left-1/2 -translate-x-1/2 z-[150] bg-slate-900 text-teal-400 border border-teal-500/20 px-6 py-4 rounded-full text-xs font-bold uppercase tracking-wider shadow-2xl animate-fade flex items-center gap-2';
+        toast.innerHTML = '⚙️ Generating high-fidelity syllabus PDF... Please wait.';
+        document.body.appendChild(toast);
+
+        try {
+            await html2pdf().set(opt).from(element).save();
+            toast.innerHTML = '✅ PDF Download Complete!';
+            setTimeout(() => toast.remove(), 2000);
+        } catch (error) {
+            toast.innerHTML = '❌ PDF export failed. Please try again.';
+            setTimeout(() => toast.remove(), 2500);
+        } finally {
+            element.style.display = 'none';
+        }
+    }
+
+    // 6. Navigation Helpers
+    function scrollToCurriculum() {
+        document.getElementById('curriculum').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // 7. FAQ Toggle Collapsibles
+    function toggleFAQ(idx) {
+        const content = document.getElementById(`faq-content-${idx}`);
+        const icon = document.getElementById(`faq-icon-${idx}`);
+        
+        if (content) {
+            if (content.classList.contains('hidden')) {
+                content.classList.remove('hidden');
+                if (icon) icon.classList.add('rotate-180');
+            } else {
+                content.classList.add('hidden');
+                if (icon) icon.classList.remove('rotate-180');
+            }
+        }
+    }
+
+    // 8. Core Modules Detailed Modal Overlay
+    function openModule(id) {
+        const m = modulesData[id];
+        if (!m) return;
+        const overlay = document.getElementById('module-overlay');
+        const content = document.getElementById('overlay-content');
+        
+        let sectionsHTML = '';
+        m.sections.forEach(s => {
+            sectionsHTML += `
+                <div class="border-b border-slate-100 pb-5 last:border-b-0 last:pb-0">
+                    <h4 class="font-bold text-slate-900 text-sm md:text-base mb-2 flex items-center gap-2">
+                        <span class="w-1.5 h-1.5 rounded-full bg-teal-500"></span>
+                        ${s.heading}
+                    </h4>
+                    <p class="text-xs md:text-sm text-slate-500 leading-relaxed pl-3.5">${s.text}</p>
+                </div>
+            `;
+        });
+
+        if (content) {
+            content.innerHTML = `
+                <div class="animate-fade">
+                    <span class="text-[10px] font-black text-teal-600 uppercase tracking-[0.25em] mb-3 block">${m.badge}</span>
+                    <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 mb-4">${m.title}</h2>
+                    <p class="text-sm md:text-base text-slate-500 leading-relaxed mb-8 serif-text italic">${m.desc}</p>
+                    <div class="space-y-6">
+                        ${sectionsHTML}
+                    </div>
+                </div>
+            `;
+        }
+        if (overlay) overlay.classList.remove('hidden');
+    }
+
+    function closeModule() {
+        const overlay = document.getElementById('module-overlay');
+        if (overlay) overlay.classList.add('hidden');
+    }
+
+    // Modal click-outside list guard
+    window.onclick = function(event) {
+        const modal = document.getElementById('module-overlay');
+        if (event.target == modal) {
+            closeModule();
+        }
+    }
+
+    // 9. Orchestrated Window Load Handlers
+    window.onload = () => {
+        // Init PESTLE Matrix Radar Diagram with updated six-axis framework labels
+        const ctx = document.getElementById('matrixChart');
+        if (ctx) {
+            new Chart(ctx.getContext('2d'), {
+                type: 'radar',
+                data: {
+                    labels: [
+                        'Political Trends', 
+                        'Exam Evolution', 
+                        'Student Behaviour', 
+                        'Technology Shifts', 
+                        'Legal Risks', 
+                        'Economic Opportunities'
+                    ],
+                    dark: true,
+                    datasets: [{
+                        label: 'Institutional Depth Analysis',
+                        data: [95, 88, 90, 85, 80, 92],
+                        backgroundColor: 'rgba(13, 148, 136, 0.15)',
+                        borderColor: '#0d9488',
+                        pointBackgroundColor: '#0d9488',
+                        pointHoverBackgroundColor: '#ffffff',
+                        pointHoverBorderColor: '#0d9488',
+                        borderWidth: 2,
+                        pointRadius: 4,
+                        pointHoverRadius: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            grid: { color: 'rgba(255, 255, 255, 0.08)' },
+                            angleLines: { color: 'rgba(255, 255, 255, 0.08)' },
+                            suggestedMin: 0,
+                            pointLabels: {
+                                color: '#94a3b8',
+                                font: { size: 9, weight: 'bold', family: 'Plus Jakarta Sans' }
+                            },
+                            ticks: { display: false }
+                        }
+                    },
+                    plugins: { legend: { display: false } }
+                }
+            });
+        }
+    };
+</script>
+
+</body>
+</html>
